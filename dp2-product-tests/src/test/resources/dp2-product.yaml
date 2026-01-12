@@ -1,0 +1,7 @@
+product:
+  name: "dp2"
+
+baseUrl:
+  qa: "https://www.nba.com/bulls/"
+  uat: "https://www.nba.com/bulls/"
+  prod: "https://www.nba.com/bulls/"

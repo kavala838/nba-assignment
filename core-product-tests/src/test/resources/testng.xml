@@ -1,0 +1,8 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="core-suite" parallel="none">
+    <test name="cucumber">
+        <classes>
+            <class name="com.nba.core.runners.RunnerTest"/>
+        </classes>
+    </test>
+</suite>

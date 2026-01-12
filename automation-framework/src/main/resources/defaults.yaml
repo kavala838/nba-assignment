@@ -1,0 +1,20 @@
+execution:
+  browser: chrome
+  headless: true
+  remote: false
+  gridUrl: ""
+  window:
+    width: 1440
+    height: 900
+
+timeouts:
+  explicitSeconds: 20
+  pageLoadSeconds: 60
+
+artifacts:
+  screenshotOnFailure: true
+  pageSourceOnFailure: false
+
+reporting:
+  enabled: true
+  outputRoot: "build/reports"

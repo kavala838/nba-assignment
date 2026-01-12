@@ -1,0 +1,33 @@
+plugins {
+    id "java"
+}
+
+dependencies {
+    testImplementation project(":automation-framework")
+}
+
+test {
+
+
+        maxParallelForks = 1
+        forkEvery = 0
+
+    useTestNG() {
+        suites file("src/test/resources/testng.xml")
+    }
+
+    scanForTestClasses = false
+
+
+    testLogging {
+        showStandardStreams = true
+        events "started", "passed", "failed", "skipped", "standard_out", "standard_error"
+        exceptionFormat "full"
+    }
+
+    systemProperty "cucumber.filter.tags", System.getProperty("tags", "@TC-4")
+    systemProperty "product", "dp2-product"
+    systemProperty "productConfig", "dp2-product.yaml"
+    systemProperty "cucumber.ansi-colors.disabled", "true"
+    systemProperty "browser", "chrome"
+}

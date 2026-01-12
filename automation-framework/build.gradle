@@ -1,0 +1,26 @@
+plugins {
+    id "java-library"
+}
+
+dependencies {
+    api "org.seleniumhq.selenium:selenium-java:${rootProject.versions.selenium}"
+    api "io.github.bonigarcia:webdrivermanager:${rootProject.versions.wdm}"
+
+    api "io.cucumber:cucumber-java:${rootProject.versions.cucumber}"
+    api "io.cucumber:cucumber-testng:${rootProject.versions.cucumber}"
+    api "org.testng:testng:${rootProject.versions.testng}"
+
+    api "org.slf4j:slf4j-api:${rootProject.versions.slf4j}"
+    runtimeOnly "ch.qos.logback:logback-classic:${rootProject.versions.logback}"
+
+    // YAML config parsing
+    api "com.fasterxml.jackson.core:jackson-databind:${rootProject.versions.jackson}"
+    api "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:${rootProject.versions.jackson}"
+
+    // Extent (lean HTML report)
+    api "com.aventstack:extentreports:${rootProject.versions.extent}"
+}
+
+test {
+    useTestNG()
+}

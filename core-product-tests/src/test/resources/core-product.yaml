@@ -1,0 +1,7 @@
+product:
+  name: "core"
+
+baseUrl:
+  qa: "https://www.nba.com/warriors/"
+  uat: "https://www.nba.com/warriors/"
+  prod: "https://www.nba.com/warriors/"

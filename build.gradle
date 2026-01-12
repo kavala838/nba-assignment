@@ -1,0 +1,45 @@
+ext {
+    versions = [
+            selenium : "4.23.0",
+            cucumber : "7.18.1",
+            testng   : "7.10.2",
+            slf4j    : "2.0.13",
+            logback  : "1.5.6",
+            jackson  : "2.17.2",
+            wdm      : "5.9.2",
+            extent   : "5.1.2"
+    ]
+}
+
+allprojects {
+    repositories { mavenCentral() }
+}
+
+subprojects {
+    apply plugin: "java"
+
+    java {
+        toolchain { languageVersion = JavaLanguageVersion.of(17) }
+    }
+
+    tasks.withType(Test).configureEach {
+        useTestNG()
+
+        // Common runtime params (override with -D...)
+        systemProperty "env", System.getProperty("env", "qa")
+        systemProperty "browser", System.getProperty("browser", "chrome")
+        systemProperty "headless", System.getProperty("headless", "true")
+        systemProperty "remote", System.getProperty("remote", "false")
+        systemProperty "gridUrl", System.getProperty("gridUrl", "")
+        systemProperty "tags", System.getProperty("tags", "@smoke")
+
+        // Company-default parallelism: forks (process parallel)
+        int forks = Integer.parseInt(System.getProperty("forks", "2"))
+        maxParallelForks = Math.max(1, forks)
+
+        testLogging {
+            events "FAILED", "SKIPPED"
+            exceptionFormat "full"
+        }
+    }
+}
